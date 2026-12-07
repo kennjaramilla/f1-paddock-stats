@@ -6,7 +6,7 @@ Formula 1 championship analytics since 2014: how every title fight unfolded roun
 
 - Season view: cumulative points by round for every driver or team, with hover/keyboard scrubbing, highlighting, and a table alternative
 - Head-to-head (Analyst): race and qualifying battles, totals, and race-by-race diverging bars for any two drivers
-- Circuit and driver histories; an Admin page with users and data refresh
+- Circuit and driver histories, including each driver's track record (every start at every circuit, best tracks first); an Admin page with users and data refresh
 - Role-based access: JWT in an httpOnly cookie (Next.js BFF), page gating in `proxy.ts`, and policy-based authorization in the .NET API
 
 See [application-flow.md](application-flow.md) for flows, data flow, state and auth, and [memory.md](memory.md) for decisions and trade-offs.

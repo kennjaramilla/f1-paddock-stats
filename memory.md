@@ -11,7 +11,7 @@ Read this and `application-flow.md` before changing anything.
   Analyst gets results through the JWT-protected endpoint, anonymous API call → 401).
 - Built for an interview demo (React + C#/.NET role at a healthcare startup on AWS serverless). Code quality gets walked through, so
   keep it idiomatic and small.
-- Tests: xUnit 17 (calculator + API auth), Vitest 48, Cypress 15 (all green locally). CI runs dotnet build/test and
+- Tests: xUnit 34 (calculator, API auth, CSV), Vitest 56, Cypress 18 (all green locally). CI runs dotnet build/test and
   web lint, typecheck, Vitest and build.
 - Demo users (public on the login page): `viewer@paddock.demo` / `viewer-demo`, `analyst@…` / `analyst-demo`, `admin@…` / `admin-demo`.
 
@@ -89,6 +89,13 @@ web/                   Next.js 16 (App Router), proxy.ts, RTK store in src/store
 - `dotnet run` uses launchSettings unless `--no-launch-profile`, which ignores `ASPNETCORE_URLS`.
 - Vercel: a custom `*.vercel.app` alias is behind deployment protection (SSO) until it's added as a project domain.
 - Docker web image: `NEXT_PUBLIC_API_URL` is a build arg (inlined); server-side calls use `API_INTERNAL_URL=http://api:8080`.
+
+## Driver track record
+
+- The driver page's "Track record" card lists every circuit the driver raced at, ranked by wins, then podiums, then average finish, with one chip per start (oldest first). Chips show the position or a code (DNF, DSQ, NC, DNS), so colour is never the only cue; first 8 circuits, then "Show all".
+- `StatsCalculator.DriverCircuits` does the aggregation server side. Best and average finish count classified results only (same rule as countback). The calculator test pins Verstappen 2023 (19 wins at 19 circuits, fifth in Singapore).
+- `/api/drivers/{id}/circuits` is public (per-driver aggregates, like circuit histories); the export writes `web/public/data/drivers/{id}/circuits.json` (about 0.9 MB for all drivers). Unknown ids return 404.
+- Web: the endpoint is added with `paddockApi.injectEndpoints` in `store/driverCircuitsApi.ts`, so it shares the cache and baseQuery without growing `api.ts`.
 
 ## CSV downloads
 

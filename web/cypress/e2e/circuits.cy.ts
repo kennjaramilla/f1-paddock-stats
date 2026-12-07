@@ -33,4 +33,16 @@ describe('Drivers', () => {
     cy.contains('Championship finish by season');
     cy.checkPageA11y();
   });
+
+  it('shows where a driver goes well, best circuit first', () => {
+    cy.visit('/drivers/hamilton');
+    cy.contains('h2', 'Track record');
+    cy.get('[data-cy=track-record] > li').should('have.length', 8).first().should('contain', 'Silverstone Circuit').and('contain', '8 wins');
+    cy.get('[data-cy=track-record] > li').first().find('[aria-label^="2014: 1st"]').should('have.text', '1');
+    cy.get('[data-cy=track-record-toggle]').click().should('have.attr', 'aria-expanded', 'true');
+    cy.get('[data-cy=track-record] > li').should('have.length.greaterThan', 8);
+    cy.checkPageA11y();
+    cy.contains('[data-cy=track-record] a', 'Silverstone Circuit').click();
+    cy.contains('h1', 'Silverstone Circuit');
+  });
 });

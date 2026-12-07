@@ -22,6 +22,8 @@
    the season range. The selection is in the URL, so the link can be shared and Back works.
 3. **Jump between views.** A highlighted driver links to "Compare with teammate" (locked for Viewers, with a "Requires Analyst role"
    tooltip) and to their career page; career bars link back to that season with the driver highlighted.
+4. **Find a driver's best tracks.** A driver's career page shows a track record: every circuit with one chip per start, best circuits
+   first. Each chip names the season, result and grid slot (tooltip and accessible name); a circuit name opens its history.
 
 ## Data flow
 
@@ -53,6 +55,7 @@ flowchart LR
 | --- | --- | --- |
 | GET | `/api/meta`, `/api/seasons`, `/api/seasons/{year}`, `/api/drivers`, `/api/constructors`, `/api/circuits`, `/api/circuits/{id}` | public |
 | GET | `/api/seasons/{year}/results` (race-by-race data behind head-to-head) | `Analyst` policy |
+| GET | `/api/drivers/{id}/circuits` (a driver's record at each circuit) | public |
 | POST | `/api/admin/seasons/{year}/refresh` | `Admin` policy |
 | GET | `/health` | public |
 
