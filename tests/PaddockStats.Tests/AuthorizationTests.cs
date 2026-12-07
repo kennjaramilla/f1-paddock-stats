@@ -63,4 +63,10 @@ public class AuthorizationTests : IClassFixture<AuthorizationTests.ApiFactory>
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", Token("analyst"));
         Assert.Equal(HttpStatusCode.Forbidden, (await _client.SendAsync(request)).StatusCode);
     }
+
+    [Theory]
+    [InlineData("/api/drivers/hamilton/circuits", HttpStatusCode.OK)]
+    [InlineData("/api/drivers/not-a-driver/circuits", HttpStatusCode.NotFound)]
+    public async Task Driver_circuit_records_are_public(string url, HttpStatusCode expected) =>
+        Assert.Equal(expected, await GetAsync(url, null));
 }

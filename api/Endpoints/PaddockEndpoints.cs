@@ -20,6 +20,8 @@ public static class PaddockEndpoints
             await s.GetSeasonResultsAsync(year, ct) is { } results ? Results.Ok(results) : Results.NotFound())
             .RequireAuthorization(Policies.Analyst); // race-by-race data powers head-to-head
         api.MapGet("/drivers", (StatsService s, CancellationToken ct) => s.GetDriversAsync(ct));
+        api.MapGet("/drivers/{id}/circuits", async (string id, StatsService s, CancellationToken ct) =>
+            await s.GetDriverCircuitsAsync(id, ct) is { } record ? Results.Ok(record) : Results.NotFound());
         api.MapGet("/constructors", (StatsService s, CancellationToken ct) => s.GetConstructorsAsync(ct));
         api.MapGet("/circuits", (StatsService s, CancellationToken ct) => s.GetCircuitsAsync(ct));
         api.MapGet("/circuits/{id}", async (string id, StatsService s, CancellationToken ct) =>
