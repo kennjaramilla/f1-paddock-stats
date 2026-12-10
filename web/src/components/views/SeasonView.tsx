@@ -13,6 +13,7 @@ import { useResolvedTheme } from '../Providers';
 import { GatedLink } from '../RoleGate';
 import { Card, DownloadLink, EmptyState, ErrorState, PageSkeleton, Segmented, Stat, TeamSwatch } from '../ui';
 import { CumulativeTable } from '../CumulativeTable';
+import { SeasonResultsGrid } from '../SeasonResultsGrid';
 
 export function SeasonView() {
   const params = useParams<{ year: string }>();
@@ -131,6 +132,8 @@ export function SeasonView() {
           </ol>
         </Card>
       </div>
+
+      <SeasonResultsGrid season={season} />
     </div>
   );
 }

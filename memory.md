@@ -78,6 +78,12 @@ web/                   Next.js 16 (App Router), proxy.ts, RTK store in src/store
 | `@ngrx/entity` / data services | RTK Query endpoints + cache tags (`Season` invalidated after an admin refresh) |
 | `StoreModule.forRoot` | `makeStore()` per request/tab in `StoreProvider` (App Router guidance: no module-level store) |
 
+## Results grid
+
+- The season page's "Results grid" card is a driver × round heatmap of race finishes (sprints left out). Cells show the position or a code (DNF, DSQ, DNS, NC), so colour only groups wins, podiums, points, no points and not classified.
+- It reuses the Analyst-only `seasons/{year}/results` data that head-to-head already fetches (`getSeasonResults([year])`), so there is no new endpoint or snapshot file. Viewers get a locked card and no request is made.
+- `lib/resultsGrid.ts` is pure. Clicking a driver highlights them in the chart and standings; from the teams view it switches to drivers first.
+
 ## Gotchas
 
 - Next 16: `middleware.ts` is now `proxy.ts`; `cacheComponents` is on, so client views that read `useSearchParams`/`useParams` sit inside `<Suspense>`.
