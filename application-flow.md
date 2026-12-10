@@ -18,6 +18,7 @@
 1. **Explore a season.** Home → season card → chart. Hover or use arrow keys to scrub rounds; click a line, label or standings row to
    highlight a driver. Switch Drivers/Teams, top 5/10/all, or Chart/Table (an accessible table alternative).
    The highlight survives season switches, so you can follow one driver from year to year.
+   Analysts also get a results grid below: every driver's finish at every round as a heatmap (locked card for Viewers).
 2. **Compare two drivers** (Analyst). Pick drivers with the keyboard-accessible combobox, or a rivalry/teammate quick pick, then narrow
    the season range. The selection is in the URL, so the link can be shared and Back works.
 3. **Jump between views.** A highlighted driver links to "Compare with teammate" (locked for Viewers, with a "Requires Analyst role"
