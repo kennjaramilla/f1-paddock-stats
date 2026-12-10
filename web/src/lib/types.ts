@@ -52,3 +52,10 @@ export interface CircuitDetail {
   circuitId: string; name: string; locality: string | null; country: string | null; lat: number | null; long: number | null;
   races: CircuitRace[]; poleWins: number; poleToWinRate: number; winsByConstructor: WinCount[]; winsByDriver: WinCount[];
 }
+
+export interface CircuitVisit { season: number; round: number; constructorId: string; grid: number; position: number | null; positionText: string }
+export interface DriverCircuitRecord {
+  circuitId: string; name: string; country: string | null; starts: number; wins: number; podiums: number;
+  bestFinish: number | null; averageFinish: number | null; visits: CircuitVisit[];
+}
+export interface DriverCircuits { driverId: string; circuits: DriverCircuitRecord[] }

@@ -9,6 +9,7 @@ import { useAppDispatch } from '@/store/store';
 import { driverFollowed } from '@/store/uiSlice';
 import { useResolvedTheme } from '../Providers';
 import { GatedLink } from '../RoleGate';
+import { TrackRecord } from '../TrackRecord';
 import { Card, EmptyState, ErrorState, PageSkeleton, Stat, TeamSwatch } from '../ui';
 
 export function DriverDetailView() {
@@ -66,6 +67,8 @@ export function DriverDetailView() {
         </ol>
         <p className="mt-3 text-xs text-ink-3">Taller = better finish. Click a bar to open that season with {d.familyName} highlighted.</p>
       </Card>
+
+      <TrackRecord driverId={d.driverId} familyName={d.familyName} />
 
       <Card title="Season by season">
         <div className="-mx-4 overflow-x-auto sm:mx-0">

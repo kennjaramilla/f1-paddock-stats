@@ -41,6 +41,9 @@ public class StatsService(PaddockDbContext db, IMemoryCache cache, TimeProvider 
         return StatsCalculator.DriverIndex(ds, Years(ds).Select(y => StatsCalculator.Season(ds, y)).ToList());
     }
 
+    public async Task<DriverCircuits?> GetDriverCircuitsAsync(string id, CancellationToken ct) =>
+        StatsCalculator.DriverCircuits(await GetDatasetAsync(ct), id);
+
     public async Task<List<ConstructorIndexItem>> GetConstructorsAsync(CancellationToken ct) =>
         StatsCalculator.ConstructorIndex(await GetDatasetAsync(ct));
 

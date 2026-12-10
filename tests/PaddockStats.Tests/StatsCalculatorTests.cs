@@ -74,6 +74,37 @@ public class StatsCalculatorTests
     }
 
     [Fact]
+    public void Driver_circuits_rank_a_drivers_tracks_and_keep_every_visit()
+    {
+        var ds = SnapshotFixture.Load(2023);
+        var record = StatsCalculator.DriverCircuits(ds, "max_verstappen")!;
+
+        // 19 wins in 2023, at 19 different circuits; every circuit is visited once.
+        Assert.Equal(19, record.Circuits.Count(c => c.Wins == 1));
+        Assert.All(record.Circuits, c => Assert.Equal(c.Starts, c.Visits.Count));
+        Assert.Equal(ds.Results.Count(r => r.Kind == SessionKind.Race && r.DriverId == "max_verstappen"), record.Circuits.Sum(c => c.Starts));
+        Assert.True(record.Circuits.Take(19).All(c => c.Wins == 1));
+
+        // Singapore 2023: fifth, his only non-podium finish of the year.
+        var singapore = record.Circuits.Single(c => c.CircuitId == "marina_bay");
+        Assert.Equal((0, 0, 5, 5.0), (singapore.Wins, singapore.Podiums, singapore.BestFinish, singapore.AverageFinish));
+    }
+
+    [Fact]
+    public void Driver_circuits_skip_unclassified_finishes_in_best_and_average()
+    {
+        var ds = SnapshotFixture.Load(2023);
+        var dnf = ds.Results.First(r => r.Kind == SessionKind.Race && !int.TryParse(r.PositionText, out _));
+        var record = StatsCalculator.DriverCircuits(ds, dnf.DriverId)!;
+        var circuitId = ds.Races.Single(r => r.Id == dnf.RaceId).CircuitId;
+        var visit = record.Circuits.Single(c => c.CircuitId == circuitId).Visits.Single();
+
+        Assert.Null(visit.Position);
+        Assert.Equal(dnf.PositionText, visit.PositionText);
+        Assert.Null(StatsCalculator.DriverCircuits(ds, "nobody"));
+    }
+
+    [Fact]
     public void Circuit_detail_counts_pole_conversions()
     {
         var ds = SnapshotFixture.Load(2023, 2024);

@@ -199,6 +199,35 @@ public static class StatsCalculator
         }).OrderBy(d => d.FamilyName).ThenBy(d => d.GivenName).ToList();
     }
 
+    /// <summary>Per-circuit race record for one driver: wins, then podiums, then average finish rank a circuit.</summary>
+    public static DriverCircuits? DriverCircuits(Dataset ds, string driverId)
+    {
+        if (!ds.Drivers.ContainsKey(driverId)) return null;
+        var races = ds.Races.ToDictionary(r => r.Id);
+        var rows = ds.Results.Where(r => r.Kind == SessionKind.Race && r.DriverId == driverId && races.ContainsKey(r.RaceId)).ToList();
+        if (rows.Count == 0) return null;
+
+        var circuits = rows.GroupBy(r => races[r.RaceId].CircuitId).Select(g =>
+        {
+            var visits = g.OrderBy(r => races[r.RaceId].Season).ThenBy(r => races[r.RaceId].Round)
+                .Select(r => new CircuitVisit(races[r.RaceId].Season, races[r.RaceId].Round, r.ConstructorId, r.Grid,
+                    int.TryParse(r.PositionText, out _) ? r.Position : null, r.PositionText))
+                .ToList();
+            var classified = visits.Where(v => v.Position is not null).Select(v => v.Position!.Value).ToList();
+            var circuit = ds.Circuits.GetValueOrDefault(g.Key);
+            return new DriverCircuitRecord(g.Key, circuit?.Name ?? g.Key, circuit?.Country, visits.Count,
+                classified.Count(p => p == 1), classified.Count(p => p <= 3),
+                classified.Count == 0 ? null : classified.Min(),
+                classified.Count == 0 ? null : Math.Round(classified.Average(), 1),
+                visits);
+        })
+        .OrderByDescending(c => c.Wins).ThenByDescending(c => c.Podiums)
+        .ThenBy(c => c.AverageFinish ?? double.MaxValue).ThenBy(c => c.Name)
+        .ToList();
+
+        return new DriverCircuits(driverId, circuits);
+    }
+
     public static List<ConstructorIndexItem> ConstructorIndex(Dataset ds)
     {
         var seasons = ds.Results.GroupBy(r => r.ConstructorId).ToDictionary(g => g.Key, g => g.Select(r => r.RaceId / 100).Distinct().Order().ToList());

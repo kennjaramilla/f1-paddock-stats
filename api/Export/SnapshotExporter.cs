@@ -42,6 +42,9 @@ public class SnapshotExporter(StatsService stats, ILogger<SnapshotExporter> logg
             await WriteCsvAsync(outDir, $"circuits/{c.CircuitId}/races.csv", CsvExports.CircuitRaces(circuit), ct);
         }
 
+        foreach (var d in await stats.GetDriversAsync(ct))
+            await WriteAsync(outDir, $"drivers/{d.DriverId}/circuits", await stats.GetDriverCircuitsAsync(d.DriverId, ct), ct);
+
         logger.LogInformation("Exported snapshot to {Dir}; unreconciled seasons: {Unreconciled}",
             outDir, unreconciled.Count == 0 ? "none" : string.Join(",", unreconciled));
     }

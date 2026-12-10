@@ -44,6 +44,16 @@ public record DriverIndexItem(
 
 public record DriverSeasonTeam(int Season, string ConstructorId, string ConstructorName, int Position, double Points, int Wins);
 
+/// <summary>A driver's race record at every circuit they have raced on, best first.</summary>
+public record DriverCircuits(string DriverId, List<DriverCircuitRecord> Circuits);
+
+/// <summary>Best and average count classified finishes only; Visits are oldest first.</summary>
+public record DriverCircuitRecord(string CircuitId, string Name, string? Country, int Starts, int Wins, int Podiums,
+    int? BestFinish, double? AverageFinish, List<CircuitVisit> Visits);
+
+/// <summary>Position is null when the driver wasn't classified (PositionText R, D, W, N...).</summary>
+public record CircuitVisit(int Season, int Round, string ConstructorId, int Grid, int? Position, string PositionText);
+
 public record ConstructorIndexItem(string ConstructorId, string Name, string? Nationality, List<int> Seasons);
 
 /// <summary>A team's history across the cached seasons, with career totals.</summary>
